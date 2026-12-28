@@ -49,6 +49,36 @@ The story is how the body protects and repairs itself. The injury is only the st
 - One short caption near the end gives the right first-aid step from an official source (Red Cross, NHS, CDC, Mayo Clinic, MedlinePlus): for example leave a stuck object in, press on the bleeding, call emergency. Correct beats rhyme here. Never imply that a serious injury heals without a doctor.
 - Post text: one simple sentence, the same first-aid step, hashtags as in step 7, without blood or gore words.
 
+## A new place in every video (owner's request)
+Never the alley again (day 6 only) and never the same place twice. Own background, light, weather, colours, passers-by and background sounds. The first aid and the last scene also happen in or near this place, not always in the same hospital room. If the place does not fit the true story, choose another one that is not in this list.
+- Day 3, What Happens When an Arrow Goes Through Your Leg? medieval castle fair, archery field, sunny day
+- Day 4, What Happens When a Dog Bites Through Your Hand? green park with a pond, autumn
+- Day 5, What Happens When You Hit Your Finger With a Hammer? garage workshop full of tools
+- Day 7, What Happens When a Bullet Enters Your Body? desert film set, Wild West town
+- Day 8, What Happens When You Step on a Rusty Nail? old abandoned barn at sunset
+- Day 9, What Happens When a Bone Breaks Through Your Skin? snowy ski slope
+- Day 10, What Happens When You Get Bitten by a Venomous Snake? jungle trail by a waterfall
+- Day 11, What Happens When You Cut Your Finger Deeply? cozy kitchen, cooking dinner
+- Day 12, What Happens When You Get Third-Degree Burns? campsite by a lake, bonfire at night
+- Day 13, What Happens When a Spider Bites You? dusty attic with old boxes
+- Day 14, What Happens When Your Fingernail Gets Ripped Off? climbing gym with colourful walls
+- Day 15, What Happens When You Get Hit in the Head? construction site high above the city
+- Day 16, What Happens When You Tear a Muscle? running stadium, race day
+- Day 17, What Happens When You Break Your Jaw? boxing gym with a ring
+- Day 18, What Happens When a Fish Hook Gets Stuck in Your Finger? fishing boat on a misty lake at dawn
+- Day 19, What Happens When You Get Bitten by a Shark? tropical beach and coral reef
+- Day 20, What Happens When You Accidentally Swallow Glass? fancy restaurant
+- Day 21, What Happens When You Get a Deep Puncture Wound? flower garden and greenhouse
+- Day 22, What Happens When Your Skin Gets Torn Off? skate park, graffiti
+- Day 23, What Happens When You Get Stung by a Scorpion? desert camp under the stars
+- Day 24, What Happens When You Crush Your Finger in a Door? old train carriage on the move
+- Day 25, What Happens When You Get a Splinter Deep Inside Your Skin? pirate ship deck, wooden planks
+- Day 26, What Happens When You Get Struck by Lightning? golf course in a thunderstorm
+- Day 27, What Happens When You Tear a Ligament? football pitch, big match
+- Day 28, What Happens When an Infection Enters an Open Wound? farm with a muddy pig pen
+- Day 29, What Happens Inside Your Body When You Lose a Lot of Blood? space station
+- Day 30, How Does Your Body Rebuild Itself After a Serious Injury? hospital garden in spring, all helpers and places return
+
 ## Limits
 Metricool's free plan publishes at most 20 posts per calendar month, so topics 25-30 are dated February 1-6. Never put more than 20 posts in one month.
 Publish only to this channel. No other accounts, no purchases, no settings changes. If a step is refused, do not work around it: report it.
