@@ -3,12 +3,12 @@ Owner's request: one pixel-art explainer a day, published 18:00 Asia/Jerusalem, 
 
 ## Each run
 1. `git pull`. Read `schedule.csv`. If every row is `scheduled`, stop: the series is finished.
-2. Call Metricool getScheduledPosts (blogId 9371840). If the row for today or an earlier date is still `todo`, take the FIRST `todo` row. If all rows up to today are done, stop right away (the second daily run is only a retry). Never post a title twice: if Metricool already has it, only fix the csv.
+2. Keep a buffer: every row dated up to 3 days from today should be `scheduled`. Take the FIRST `todo` row if its date is within that window (or already past) and make that ONE video in this run. If the window is full, stop right away. Check Metricool getScheduledPosts (blogId 9371840) first and never post a title twice: if it is already there, only fix the csv.
 3. Look up the facts (2-4 searches; NIH, universities, manufacturers, museums). No invented facts. Injuries stay clean and non-graphic.
 4. Make `dayNN/film.py` and `dayNN/audio.py` following `PROMPT.md`, `STYLE.md` and the approved example `day01/`. Reuse `lib/engine.py` (drawing), `lib/art.py` (boy, cat) and copy helpers from `day01` (camera, PUNCH, SHAKE, bolt, burst, whip, icon, time map, all sound functions, groove). New scenes, setting and jokes for each topic; do not copy the day 1 storyline.
 5. Check stills of every scene (`PYTHONPATH=../lib python3 film.py sheet x.png 1 2 3`), fix flaws, then `./render.sh NN`. It must print CHECK OK. Look at one contact sheet of the final file.
-6. Commit and push to `main` (code + `videos/dayNN.mp4`; delete videos of posts already published). Media link: `https://raw.githubusercontent.com/lukaanikit-tech/lukaayar/main/videos/dayNN.mp4`.
-7. Metricool createScheduledPost, blogId 9371840, network youtube only, autoPublish true, 18:00 Asia/Jerusalem today (after 17:45: tomorrow 18:00, or the next day with no post). youtubeData: type short, privacy public, madeForKids false, title from the csv, category EDUCATION. Text: 1-2 sentences plus 3 hashtags.
+6. Commit and push to `main` (code + `videos/dayNN.mp4`; delete videos of posts already published, never of posts still waiting). Media link: `https://raw.githubusercontent.com/lukaanikit-tech/lukaayar/main/videos/dayNN.mp4`.
+7. Metricool createScheduledPost, blogId 9371840, network youtube only, autoPublish true, 18:00 Asia/Jerusalem on the row's `publish_date`. If that moment has passed, use the next day whose 18:00 has no post, and move the dates of all later `todo` rows so that there is one a day. youtubeData: type short, privacy public, madeForKids false, title from the csv, category EDUCATION. Text: 1-2 sentences plus 3 hashtags.
 8. Confirm with getScheduledPosts, set the row to `scheduled` with the post id, push. Report in Russian in two sentences.
 
 ## What the owner liked (approved version 2 of day 1)
