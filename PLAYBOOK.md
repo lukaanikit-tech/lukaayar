@@ -35,6 +35,16 @@ The whole video must feel like one song. Model: `day02/audio.py` + `day02/film.p
 - Music stays under the action sounds. No wall of noise: at most 2-3 sounds at once.
 - 5-7 scenes of 3-5 s in total. Skip side facts even if they are fun.
 
+## Injury topics (days 3-30, the owner's new list)
+The story is how the body protects and repairs itself. The injury is only the start. Goal: gripping, never disgusting, so YouTube does not restrict it.
+- Hero: a funny adult crash-test dummy with a see-through body (bones, vessels, nerves visible inside), the same in every video. NOT the boy from days 1-2: no child is ever hurt. The cat may appear, never hurt.
+- The moment of injury: under 1 s, off-screen, as a silhouette or as a comic flash. Then straight into the X-ray view. No gore: no spraying blood, open flesh, severed parts, screams of pain or lingering on the wound. Blood is neat red cells inside vessels.
+- Stabbing, bullet, arrow: no attacker, no fight, no weapon handling or damage comparison. The object is simply there; show what the body and the doctors do. No jokes about the hurt person here; the helper cells may be funny.
+- Everything is an accident. Never show anyone hurting themselves on purpose.
+- Scenes: alarm (nerve signal) / plug (platelets) / guards (white cells) / repair, or what truly happens for this injury. Venom, burns, lightning and blood loss have their own true story.
+- One short caption near the end gives the right first-aid step from an official source (Red Cross, NHS, CDC, Mayo Clinic, MedlinePlus): for example leave a stuck object in, press on the bleeding, call emergency. Correct beats rhyme here. Never imply that a serious injury heals without a doctor.
+- Post text: one simple sentence, the same first-aid step, 3 hashtags without blood or gore words.
+
 ## Limits
 Metricool's free plan publishes at most 20 posts per calendar month, so topics 25-30 are dated February 1-6. Never put more than 20 posts in one month.
 Publish only to this channel. No other accounts, no purchases, no settings changes. If a step is refused, do not work around it: report it.
