@@ -121,7 +121,7 @@ GL={c:glyph(c) for c in G}
 def text(c,s,cx,y,col='fff4d0',t=9,out='1a0f2e',size=1):
     """t: seconds since appearing (letters pop in)"""
     if t<=0: return
-    n=len(s); w=n*12-2; x=int(cx-w/2); m=np.zeros((H,W),np.uint8); hi=m.copy()
+    n=len(s); w=n*12-2; assert w<=W-4,f'caption too wide (22 letters at most): {s}'; x=int(cx-w/2); m=np.zeros((H,W),np.uint8); hi=m.copy()
     for i,ch in enumerate(s):
         q=t-i*.025
         if q<=0: continue
