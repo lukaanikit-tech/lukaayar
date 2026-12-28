@@ -206,7 +206,7 @@ def sc_diner1(c,t):
     if z<1:
         c.push(0,z*170); table(c,t); c.push(52,346,1.15); frybox(c,t); c.pop(); c.push(128,340,1.0); shake_cup(c,t); c.pop()
         c.push(214,334-abs(math.sin(t*6.28))*3,1.7); cat(c,t,'up',.9+.4*math.sin(t*6)); c.pop(); c.pop()
-    vig(c,.5); text(c,'CHEW CHEW CHEW',135,34,'fff4d0',t=u-.2 if t<4.2 else 0); text(c,'SQUEEZED DOWN',135,34,'ffd860',t=t-4.75); text(c,'THE FOOD PIPE',135,56,'ffb0b8',t=t-5.5)
+    vig(c,.5); text(c,'CHEW CHEW CHEW',135,34,'fff4d0',t=u-.2 if t<4.2 else 0); text(c,'DOWN IT GOES',135,34,'ffd860',t=t-4.75); text(c,'YOUR FOOD PIPE',135,56,'ffb0b8',t=t-5.5)
 # ---------- 2 the gate and the drop
 def flesh(c,seed=0,y0=-300,y1=900,col=FL):
     c.im[:]=hx(col)
@@ -240,7 +240,7 @@ def sc_gate(c,t):
         x=135+s*lerp(24,56,op)+s*(math.sin(t*22)*1.4 if t<8 else 0); c.shape(spline([(x+s*36,106),(x+s*2,110),(x-s*22,128),(x-s*22,146),(x+s*2,164),(x+s*36,168)]),'f08a98',r=14)
         for k in range(4): c.flat(spline([(x-s*(16-k*10),124-k*3),(x-s*(10-k*10),137),(x-s*(16-k*10),150+k*3)],4,False),'b8425f',w=2)
     c.pop(); vig(c,.6)
-    text(c,'A MUSCLE GATE',135,300,'ffd0d0',t=t-7.15 if t<8.1 else 0); text(c,'OPENS...',135,34,'ffe860',t=t-8.02 if t<8.8 else 0); text(c,'SPLASH!',135,34,'d8ff60',t=t-8.85)
+    text(c,'A LITTLE DOOR',135,300,'ffd0d0',t=t-7.15 if t<8.1 else 0); text(c,'OPENS...',135,34,'ffe860',t=t-8.02 if t<8.8 else 0); text(c,'SPLASH!',135,34,'d8ff60',t=t-8.85)
 # ---------- 3 fist size, then it stretches
 def fist(c):
     c.shape([(0,40),(0,110)],SK,r=14,w=34); c.shape([(-23,74),(23,74)],art.PJ2,r=4,w=12); c.shape(rrect(-26,78,52,60,6),art.PJ,r=12)
@@ -267,7 +267,7 @@ def sc_stretch(c,t):
         burst(c,122,140,(t-x)/.4,9,34)
     if u<.85:
         c.flat([(106,232),(130,232)],'ffe860',w=4); c.flat([(106,244),(130,244)],'ffe860',w=4)
-    vig(c,.5); text(c,'EMPTY? FIST SIZE',135,34,'fff4d0',t=u-.08 if u<.95 else 0); text(c,'FULL? IT STRETCHES',135,34,'ffe860',t=u-1.0)
+    vig(c,.5); text(c,'YOUR STOMACH',135,34,'fff4d0',t=u-.08 if u<.95 else 0); text(c,'IT CAN STRETCH',135,34,'ffe860',t=u-1.0)
 # ---------- 4 acid rain
 def umbrella(c,d,t):
     c.shape([(0,-4),(0,62)],'e8c890',r=2,w=3.4)
@@ -311,7 +311,7 @@ def sc_acid(c,t):
     cols=['e83a40','f07838','f8b838','f0e850','a8d850','58b858','389890','3868a8']; 
     for i,x in enumerate(cols): c.frect(-104+i*26,-6,26,13,x)
     p=lerp(7,2,ease((t-13.7)/.9))+.12*math.sin(t*14); X=-104+p*26; c.shape([(X-7,-24),(X+7,-24),(X,-8)],'ffffff',r=3); c.pop()
-    vig(c,.5); text(c,'IT RAINS ACID',135,140,'d8ff60',t=u-.12 if t<13.9 else 0); text(c,'PH 1.5 TO 3.5',135,140,'ffd860',t=t-14.0 if t<15.2 else 0); text(c,'UH OH...',135,140,'ffffff',t=t-15.25)
+    vig(c,.5); text(c,'ACID RAIN!',135,140,'d8ff60',t=u-.12 if t<13.9 else 0); text(c,'SOUR AS LEMON',135,140,'ffd860',t=t-14.0 if t<15.2 else 0); text(c,'UH OH...',135,140,'ffffff',t=t-15.25)
 # ---------- 5 micro: acid unfolds a protein, pepsin cuts it
 NB=27
 def chain(t):
@@ -359,8 +359,8 @@ def sc_enz(c,t):
     for j,x in enumerate(SNIP): 
         if t>=x: burst(c,*P[cut[j]],(t-x)/.4,10,34)
     c.clip=None; vig(c,.6)
-    text(c,'ACID UNFOLDS',135,34,'d8ff60',t=u-.3 if t<17.4 else 0); text(c,'THE PROTEIN',135,56,'fff4d0',t=u-.55 if t<17.4 else 0)
-    text(c,'PEPSIN CUTS IT UP',135,34,'d0b0ff',t=t-17.5)
+    text(c,'MEAT IS MADE',135,34,'d8ff60',t=u-.3 if t<17.4 else 0); text(c,'OF LONG CHAINS',135,56,'fff4d0',t=u-.55 if t<17.4 else 0)
+    text(c,'TINY MOUTHS CUT IT',135,34,'d0b0ff',t=t-17.5)
 # ---------- 6 churn
 def sc_churn(c,t):
     u=t-20; mush=ease((t-21.2)/1.8); c.vgrad(['20103a','341850','4a1e58','2a1244'])
@@ -389,8 +389,8 @@ def sc_churn(c,t):
     c.pop()
     c.push(222,88,1.35+.05*math.sin(t*12)); c.ell(0,0,21,21,'e8b040'); c.fell(0,0,17,17,'fff8e8'); c.rect(-4,-28,8,7,'e8b040')  # stopwatch: one lap per wave
     f=((t-WAVE[0])/1.3)%1; c.flat([(0,0)]+[(math.sin(a)*16,-math.cos(a)*16) for a in np.linspace(0,f*6.283,20)],'ff8a70'); [c.frect(math.cos(a)*14-1,math.sin(a)*14-1,2,2,'5a3a50') for a in np.arange(0,6.28,.7854)]; c.flat([(0,0),(math.sin(f*6.283)*15,-math.cos(f*6.283)*15)],'2a1838',w=2.2); c.pop()
-    vig(c,.6); text(c,'SQUEEZE!',92,34,'ffe860',t=u-.15 if t<21.3 else 0); text(c,'ONE WAVE',92,30,'fff4d0',t=t-21.35 if t<22.6 else 0); text(c,'EVERY 20 SEC',92,50,'ffb0b8',t=t-21.55 if t<22.6 else 0)
-    text(c,'NOW IT IS SOUP',92,30,'ffd890',t=t-22.65); text(c,'CALLED CHYME',92,50,'ffe860',t=t-23.0)
+    vig(c,.6); text(c,'SQUEEZE!',92,34,'ffe860',t=u-.15 if t<21.3 else 0); text(c,'YOUR STOMACH',92,30,'fff4d0',t=t-21.35 if t<22.6 else 0); text(c,'MIXES IT ALL',92,50,'ffb0b8',t=t-21.55 if t<22.6 else 0)
+    text(c,'NOW IT IS SOUP',92,30,'ffd890',t=t-22.65);
 # ---------- 7 slime shield
 HITS=[24.3+i*.21 for i in range(16)]
 def sc_shield(c,t):
@@ -422,7 +422,7 @@ def sc_shield(c,t):
             if h<25.45: burst(c,x,290,e,9,26,('d8ff60','ffffff')); c.glow(x,298,24,'ff5040',.7*(1-e))
             else: drop(c,x+(e*46)*(1 if i%2 else -1),sl(x)-9-math.sin(e*3.14)*42,1.25*(1-e*.6),'dizzy',t,mix(ACID,'58b8f0',min(1,e*2))); burst(c,x,sl(x)-6,e,8,24,('a0fff0','ffffff'))
     vig(c,.5); text(c,"WHY DON'T YOU",135,34,'ffffff',t=u-.1 if t<25.4 else 0); text(c,'DIGEST YOURSELF?',135,56,'ffe860',t=u-.4 if t<25.4 else 0)
-    text(c,'A SLIME SHIELD',135,34,'a0fff0',t=t-25.5 if t<26.75 else 0); text(c,'NEW LINING EVERY',135,34,'ffd0d0',t=t-26.8); text(c,'3 TO 6 DAYS',135,56,'ffe860',t=t-27.05)
+    text(c,'A SLIME SHIELD',135,34,'a0fff0',t=t-25.5 if t<26.75 else 0); text(c,'IT REBUILDS ITSELF',135,34,'ffd0d0',t=t-26.8); text(c,'EVERY FEW DAYS',135,56,'ffe860',t=t-27.05)
 # ---------- 8 exit: pylorus, then the small intestine
 def sc_exit(c,t):
     u=t-28; pan=ease((t-30.35)/.6)*300; sq=max([math.exp(-(t-x)*9)*min(1,(t-x)/.05) for x in SQUIRT if t>=x] or [0]); c.push(-pan,0); flesh(c,5,0,480); 
@@ -454,8 +454,8 @@ def sc_exit(c,t):
         c.push(lerp(-70,58,k),158+hop,1.6,math.sin(t*6)*.06); food(c,2,t,'ok' if t<30.0 else 'happy',.12,arms=0); c.shape(rrect(17,13,22,16,3),'8a5236',r=4); c.shape([(23,13),(23,8),(33,8),(33,13)],'5a3020',r=2,w=2.4); c.fell(28,21,2.2,2.2,'ffd050'); c.pop()
         c.push(66,308+math.sin(t*3)*3,1.0); [c.push(x,y,.78,math.sin(t*4+x)*.2) or food(c,kk,t,'dizzy',.8,limbs=False) or c.pop() for x,y,kk in((-26,0,0),(24,22,1))]; c.pop()
     c.pop(); vig(c,.55)
-    text(c,'ONLY 3 ML',135,34,'ffe860',t=u-.12 if t<29.35 else 0); text(c,'PER SQUEEZE',135,56,'fff4d0',t=u-.35 if t<29.35 else 0); text(c,'FAT LEAVES LAST',135,34,'ffc060',t=t-29.45 if t<30.4 else 0)
-    text(c,'SMALL INTESTINE',135,34,'ffd0d0',t=t-30.5); text(c,'SOAKS UP THE FUEL',135,56,'a0ffc0',t=t-30.8)
+    text(c,'ONLY A LITTLE',135,34,'ffe860',t=u-.12 if t<29.35 else 0); text(c,'AT A TIME',135,56,'fff4d0',t=u-.35 if t<29.35 else 0); text(c,'FATTY FOOD IS SLOW',135,34,'ffc060',t=t-29.45 if t<30.4 else 0)
+    text(c,'YOUR GUT TAKES',135,34,'ffd0d0',t=t-30.5); text(c,'THE GOOD STUFF',135,56,'a0ffc0',t=t-30.8)
 # ---------- 9 back in the diner, mouth zoom closes the loop
 def sc_diner2(c,t):
     u=t-32; z=ease((t-34.75)/1.2)**1.5; s=lerp(1.75,34,z); mw=ease((t-34.3)/.4); fy=lerp(0,12,ease(z*3)); lift=ease((t-33.75)/.45); near=ease((t-34.45)/.45)

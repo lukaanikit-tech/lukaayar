@@ -14,6 +14,16 @@ Owner's request: one pixel-art explainer a day, published 18:00 Asia/Jerusalem, 
 ## What the owner liked (approved version 2 of day 1)
 30-40 s; hook question on screen in the first second; camera never still; something new every 1-2 s; cuts on a 120 bpm beat; a sound for every action plus music; funny side characters; the ending flows into the first frame. Captions 1-4 words, above y=400 of 480 (Shorts buttons cover the bottom).
 
+## Simple words (owner's request after day 2; wins over PROMPT.md and STYLE.md)
+Viewers found it too hard to follow. A 10-year-old must get it on the first watch, with poor English.
+- One question, one answer, 3-4 steps. Leave out every fact the answer does not need.
+- Everyday words only: no Latin, no science terms, no units, no formulas. "PEPSIN" becomes "TINY MOUTHS", "PH 1.5" becomes "SOUR AS LEMON". Simple, but still true.
+- Compare each step with something from daily life (pump, door, sponge, scissors) and show that thing.
+- At most 8-10 captions in the whole video, 2-4 short words each, on screen at least 1.5 s, one idea at a time.
+- Keep the movement and sound rich, but only ONE main action per shot, held long enough to understand (about 3 s).
+- Title from the csv; the post text in the same simple words.
+- Before rendering, read only the captions in order: they must tell the whole story by themselves.
+
 ## Limits
 Metricool's free plan publishes at most 20 posts per calendar month, so topics 25-30 are dated February 1-6. Never put more than 20 posts in one month.
 Publish only to this channel. No other accounts, no purchases, no settings changes. If a step is refused, do not work around it: report it.
