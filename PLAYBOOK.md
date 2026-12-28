@@ -15,4 +15,5 @@ Owner's request: one pixel-art explainer a day, published 18:00 Asia/Jerusalem, 
 30-40 s; hook question on screen in the first second; camera never still; something new every 1-2 s; cuts on a 120 bpm beat; a sound for every action plus music; funny side characters; the ending flows into the first frame. Captions 1-4 words, above y=400 of 480 (Shorts buttons cover the bottom).
 
 ## Limits
+Metricool's free plan publishes at most 20 posts per calendar month, so topics 25-30 are dated February 1-6. Never put more than 20 posts in one month.
 Publish only to this channel. No other accounts, no purchases, no settings changes. If a step is refused, do not work around it: report it.
