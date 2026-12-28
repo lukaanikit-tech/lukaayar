@@ -30,7 +30,8 @@ The whole video must feel like one song. Model: `day02/audio.py` + `day02/film.p
 - Put the ACTIONS on the same grid in film.py (bites, steps, hammer blows on 0.5 s or 0.25 s), then the sound matches both picture and music. Cuts only on 0.5 s. The camera nods with the beat.
 - Actions act as instruments: chewing or steps replace the drum, drips play a xylophone, five squirts play five notes.
 - One tune runs through the whole film; its lines 2 and 4 end alike. Change chords, tune and instruments a little per topic so videos differ, but keep 120 bpm and the rhyme.
-- Captions rhyme in pairs when simple words allow it (GO/SLOW, GOES/FLOWS, SPIN/THIN/IN). True and clear beats a rhyme.
+- MORE RHYME than day 2 (owner's request, from day 3 on). The captions form one tiny poem: EVERY caption rhymes with the one before or after it (AABB), no caption is left without a pair, and both lines of a pair have about the same number of beats. Write the poem first, then build the scenes from it. Example: LIGHT COMES IN / LET'S BEGIN. Words stay simple and the facts stay true: if a rhyme would lie, find another rhyme.
+- The sound rhymes too: the two captions of a pair appear on the same beat of the bar and end with the same short 3-note sound, and the main action of the second scene answers the first with the same rhythm (call and answer).
 - Music stays under the action sounds. No wall of noise: at most 2-3 sounds at once.
 - 5-7 scenes of 3-5 s in total. Skip side facts even if they are fun.
 
