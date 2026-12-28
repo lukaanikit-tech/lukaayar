@@ -1,7 +1,18 @@
 from art import *
 import art, sys, subprocess
 art.PJ='3a78d0'; art.PJ2='ffe0a0'   # day clothes for the same boy
-OUT=36
+SRC=36; OUT=32
+# finished film (seconds) <- scene time. Skipped on purpose for simplicity: stretch, protein chain, slime shield
+SEG=[(0,2.5,0,2.5),(2.5,8,2.5,7),(8,12,7,10),(12,16.5,12.5,16),(16.5,22,20,24),(22,27.5,28,32),(27.5,32,32,36)]
+def inv(o):
+    for a,b,p,q in SEG:
+        if o<b: return p+(o-a)*(q-p)/(b-a)
+    return float(SRC)-1e-6
+def fwd(t):
+    for a,b,p,q in SEG:
+        if p<=t<q: return a+(t-p)*(b-a)/(q-p)
+def beat(t,step=.25):
+    o=fwd(t); return t if o is None else inv(round(o/step)*step)
 def nz(i,k=0): v=math.sin(i*127.1+k*311.7)*43758.5453; return v-math.floor(v)
 def cloud(c,x,y,s,col):
     c.push(x,y,s)
@@ -21,12 +32,15 @@ CRAM=[10.9,11.2,11.5,11.8]
 SNIP=[17.75,18.0,18.25,18.5,18.75,19.0,19.25,19.5]
 WAVE=[20.1,21.4,22.7]
 SQUIRT=[28.25,28.75,29.25,29.75,30.25]
+CHEW=[inv(x) for x in(3,3.5,4,4.5,5)]; PLOP=[inv(x) for x in(10,10.5,11)]; WAVE=[inv(x) for x in(16.5,18,19.5)]; SQUIRT=[inv(x) for x in(22.5,23,23.5,24,24.5)]
 PUNCH=[(2.5,.10),(4.25,.12),(7.0,.08),(8.0,.12),(10.0,.12),(12.5,.12),(14.0,.08),(15.25,.12),(16,.12),(17.5,.10),(20,.10),(22,.10),(24,.12),(25.5,.14),(26.75,.08),(28,.10),(30.5,.10),(32,.10),(33.75,.10)]+[(x,.05) for x in PLOP+CRAM+SNIP+SQUIRT]
 SHAKE=[(2.25,5,.4),(8.5,3,.3),(8.9,3,.3),(9.3,5,.4),(11.8,4,.5),(15.25,3,.4)]+[(w+.25,2.2,.8) for w in WAVE]+[(33,2.5,.7)]
 def camera(c,t):
     z=1.055+.022*math.sin(t*1.7); ro=.014*math.sin(t*1.25+.6); dx=2.6*math.sin(t*1.1); dy=2.6*math.sin(t*1.45+1)
     for a,g in PUNCH:
         if t>=a: z+=g*math.exp(-(t-a)*5.5)
+    o=fwd(t) if t>=0 else None
+    if o is not None: z+=.022*math.exp(-(o%.5)*7); dy+=2.2*math.exp(-(o%.5)*7)   # the picture nods with the beat
     for a,g,d in SHAKE:
         if a<=t<a+d: k=g*(1-(t-a)/d); dx+=k*math.sin(t*83); dy+=k*math.cos(t*71)
     c.push(135+dx,240+dy,z,ro); c.push(-135,-240); c.M=[c.M[-1]]
@@ -129,7 +143,7 @@ def sc_mouth(c,t):
         c.shape(spline([(P0[k][0],P0[k][1]-sg*9) for k in range(0,22,3)],5,False),'d85a70',r=6,w=13)
     a=math.sin(t*7)*.25; c.push(135,18,1.15,a); c.shape(spline([(-13,-30),(13,-30),(9,8),(12,26),(0,36),(-12,26),(-9,8)]),'d85068',r=10); c.pop()  # uvula
     for i in range(5): x=30+i*52; q=(t*.6+i*.3)%1; c.flat([(x,70+i%2*20),(x+math.sin(t+i)*2,70+i%2*20+q*60)],'ffd8d8',w=1.4); c.fell(x,72+i%2*20+q*60,2,3,'ffe8e8')
-    vig(c,.6); text(c,'WHERE DOES',135,56,'ffe860',t=t+.1); text(c,'IT ACTUALLY GO?',135,78,'ffe860',t=t-.15)
+    vig(c,.6); text(c,'WHERE DOES IT GO?',135,60,'ffe860',t=t+.1)
 # ---------- diner
 def diner(c,t,clock=0):
     c.im[:]=hx('2a6a78')
@@ -206,7 +220,7 @@ def sc_diner1(c,t):
     if z<1:
         c.push(0,z*170); table(c,t); c.push(52,346,1.15); frybox(c,t); c.pop(); c.push(128,340,1.0); shake_cup(c,t); c.pop()
         c.push(214,334-abs(math.sin(t*6.28))*3,1.7); cat(c,t,'up',.9+.4*math.sin(t*6)); c.pop(); c.pop()
-    vig(c,.5); text(c,'CHEW CHEW CHEW',135,34,'fff4d0',t=u-.2 if t<4.2 else 0); text(c,'DOWN IT GOES',135,34,'ffd860',t=t-4.75); text(c,'YOUR FOOD PIPE',135,56,'ffb0b8',t=t-5.5)
+    vig(c,.5); text(c,'CHEW IT SLOW',135,34,'fff4d0',t=u-.2 if t<4.4 else 0); text(c,'DOWN IT GOES',135,34,'ffd860',t=t-4.7)
 # ---------- 2 the gate and the drop
 def flesh(c,seed=0,y0=-300,y1=900,col=FL):
     c.im[:]=hx(col)
@@ -240,7 +254,7 @@ def sc_gate(c,t):
         x=135+s*lerp(24,56,op)+s*(math.sin(t*22)*1.4 if t<8 else 0); c.shape(spline([(x+s*36,106),(x+s*2,110),(x-s*22,128),(x-s*22,146),(x+s*2,164),(x+s*36,168)]),'f08a98',r=14)
         for k in range(4): c.flat(spline([(x-s*(16-k*10),124-k*3),(x-s*(10-k*10),137),(x-s*(16-k*10),150+k*3)],4,False),'b8425f',w=2)
     c.pop(); vig(c,.6)
-    text(c,'A LITTLE DOOR',135,300,'ffd0d0',t=t-7.15 if t<8.1 else 0); text(c,'OPENS...',135,34,'ffe860',t=t-8.02 if t<8.8 else 0); text(c,'SPLASH!',135,34,'d8ff60',t=t-8.85)
+    text(c,'IN IT FLOWS',135,34,'d8ff60',t=t-7.9)
 # ---------- 3 fist size, then it stretches
 def fist(c):
     c.shape([(0,40),(0,110)],SK,r=14,w=34); c.shape([(-23,74),(23,74)],art.PJ2,r=4,w=12); c.shape(rrect(-26,78,52,60,6),art.PJ,r=12)
@@ -311,7 +325,7 @@ def sc_acid(c,t):
     cols=['e83a40','f07838','f8b838','f0e850','a8d850','58b858','389890','3868a8']; 
     for i,x in enumerate(cols): c.frect(-104+i*26,-6,26,13,x)
     p=lerp(7,2,ease((t-13.7)/.9))+.12*math.sin(t*14); X=-104+p*26; c.shape([(X-7,-24),(X+7,-24),(X,-8)],'ffffff',r=3); c.pop()
-    vig(c,.5); text(c,'ACID RAIN!',135,140,'d8ff60',t=u-.12 if t<13.9 else 0); text(c,'SOUR AS LEMON',135,140,'ffd860',t=t-14.0 if t<15.2 else 0); text(c,'UH OH...',135,140,'ffffff',t=t-15.25)
+    vig(c,.5); text(c,'ACID! DRIP DROP',135,140,'d8ff60',t=u-.12 if t<14.4 else 0); text(c,'FOOD GOES PLOP',135,140,'ffd860',t=t-14.45)
 # ---------- 5 micro: acid unfolds a protein, pepsin cuts it
 NB=27
 def chain(t):
@@ -389,8 +403,8 @@ def sc_churn(c,t):
     c.pop()
     c.push(222,88,1.35+.05*math.sin(t*12)); c.ell(0,0,21,21,'e8b040'); c.fell(0,0,17,17,'fff8e8'); c.rect(-4,-28,8,7,'e8b040')  # stopwatch: one lap per wave
     f=((t-WAVE[0])/1.3)%1; c.flat([(0,0)]+[(math.sin(a)*16,-math.cos(a)*16) for a in np.linspace(0,f*6.283,20)],'ff8a70'); [c.frect(math.cos(a)*14-1,math.sin(a)*14-1,2,2,'5a3a50') for a in np.arange(0,6.28,.7854)]; c.flat([(0,0),(math.sin(f*6.283)*15,-math.cos(f*6.283)*15)],'2a1838',w=2.2); c.pop()
-    vig(c,.6); text(c,'SQUEEZE!',92,34,'ffe860',t=u-.15 if t<21.3 else 0); text(c,'YOUR STOMACH',92,30,'fff4d0',t=t-21.35 if t<22.6 else 0); text(c,'MIXES IT ALL',92,50,'ffb0b8',t=t-21.55 if t<22.6 else 0)
-    text(c,'NOW IT IS SOUP',92,30,'ffd890',t=t-22.65);
+    vig(c,.6); text(c,'MIX AND SPIN',92,34,'ffe860',t=u-.15 if t<22.3 else 0)
+    text(c,'SOUP GETS THIN',92,34,'ffd890',t=t-22.35);
 # ---------- 7 slime shield
 HITS=[24.3+i*.21 for i in range(16)]
 def sc_shield(c,t):
@@ -454,8 +468,7 @@ def sc_exit(c,t):
         c.push(lerp(-70,58,k),158+hop,1.6,math.sin(t*6)*.06); food(c,2,t,'ok' if t<30.0 else 'happy',.12,arms=0); c.shape(rrect(17,13,22,16,3),'8a5236',r=4); c.shape([(23,13),(23,8),(33,8),(33,13)],'5a3020',r=2,w=2.4); c.fell(28,21,2.2,2.2,'ffd050'); c.pop()
         c.push(66,308+math.sin(t*3)*3,1.0); [c.push(x,y,.78,math.sin(t*4+x)*.2) or food(c,kk,t,'dizzy',.8,limbs=False) or c.pop() for x,y,kk in((-26,0,0),(24,22,1))]; c.pop()
     c.pop(); vig(c,.55)
-    text(c,'ONLY A LITTLE',135,34,'ffe860',t=u-.12 if t<29.35 else 0); text(c,'AT A TIME',135,56,'fff4d0',t=u-.35 if t<29.35 else 0); text(c,'FATTY FOOD IS SLOW',135,34,'ffc060',t=t-29.45 if t<30.4 else 0)
-    text(c,'YOUR GUT TAKES',135,34,'ffd0d0',t=t-30.5); text(c,'THE GOOD STUFF',135,56,'a0ffc0',t=t-30.8)
+    text(c,'GOOD STUFF GOES IN',135,34,'a0ffc0',t=t-29.9)
 # ---------- 9 back in the diner, mouth zoom closes the loop
 def sc_diner2(c,t):
     u=t-32; z=ease((t-34.75)/1.2)**1.5; s=lerp(1.75,34,z); mw=ease((t-34.3)/.4); fy=lerp(0,12,ease(z*3)); lift=ease((t-33.75)/.45); near=ease((t-34.45)/.45)
@@ -479,12 +492,12 @@ def sc_diner2(c,t):
         if t<33.85: c.push(135,338,.8); burger(c,t,'happy' if t<33 else 'ok'); c.pop()
         c.push(222,334-abs(math.sin(t*6.28))*3,1.7); cat(c,t,'up',-1 if u<.9 else 1.3); c.pop(); c.pop()
     if z>.35: c.im[BT<(z-.35)/.6]=hx('2a0818')
-    vig(c,.5); text(c,'2 TO 4 HOURS LATER',135,34,'fff4d0',t=u-.1 if t<33.1 else 0); text(c,'HUNGRY AGAIN',135,34,'ffe860',t=t-33.15 if t<34.2 else 0); text(c,'ONE MORE BITE?',135,34,'ffffff',t=t-34.25 if t<35.6 else 0)
+    vig(c,.5); text(c,'HUNGRY AGAIN!',135,34,'ffe860',t=u-.8 if t<35.5 else 0)
 SC=[sc_mouth,sc_diner1,sc_gate,sc_stretch,sc_acid,sc_enz,sc_churn,sc_shield,sc_exit,sc_diner2]
 def frame(t):
     c=C(); camera(c,t); SC[sum(t>=x for x in CUTS)](c,t)
     if t>35.55: # the dark mouth opens into frame 0, so the loop has no seam
-        n=C(); camera(n,t-OUT); sc_mouth(n,t-OUT); m=BT<(t-35.55)/.4; c.im[m]=n.im[m]
+        n=C(); camera(n,t-SRC); sc_mouth(n,t-SRC); m=BT<(t-35.55)/.4; c.im[m]=n.im[m]
     for a,d in((2.5,.12),(10,.12),(16,.1),(25.5,.12)):
         if a<=t<a+d: c.im[BT<1-(t-a)/d]=(255,250,230)
     if 2.36<t<2.5: c.im[BT<(t-2.36)/.14]=(42,8,24)
@@ -493,9 +506,9 @@ def frame(t):
     return c.im
 if __name__=='__main__':
     if sys.argv[1]=='sheet':
-        r=[cv2.copyMakeBorder(frame(float(x)),2,2,2,2,cv2.BORDER_CONSTANT) for x in sys.argv[3:]]; cv2.imwrite(sys.argv[2],cv2.resize(np.hstack(r),None,fx=1.5,fy=1.5,interpolation=0)[...,::-1])
+        r=[cv2.copyMakeBorder(frame(inv(float(x))),2,2,2,2,cv2.BORDER_CONSTANT) for x in sys.argv[3:]]; cv2.imwrite(sys.argv[2],cv2.resize(np.hstack(r),None,fx=1.5,fy=1.5,interpolation=0)[...,::-1])
     else:
         a,b,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; cv2.setNumThreads(1)
         p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=1080:1920:flags=neighbor','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-color_primaries','bt709','-colorspace','bt709','-color_trc','bt709',out],stdin=subprocess.PIPE)
-        for i in range(a,b): p.stdin.write(frame(i/30).tobytes())
+        for i in range(a,b): p.stdin.write(frame(inv(i/30)).tobytes())
         p.stdin.close(); sys.exit(p.wait())

@@ -5,7 +5,7 @@ Owner's request: one pixel-art explainer a day, published 18:00 Asia/Jerusalem, 
 1. `git pull`. Read `schedule.csv`. If every row is `scheduled`, stop: the series is finished.
 2. Keep a buffer: every row dated up to 3 days from today should be `scheduled`. Take the FIRST `todo` row if its date is within that window (or already past) and make that ONE video in this run. If the window is full, stop right away. Check Metricool getScheduledPosts (blogId 9371840) first and never post a title twice: if it is already there, only fix the csv.
 3. Look up the facts (2-4 searches; NIH, universities, manufacturers, museums). No invented facts. Injuries stay clean and non-graphic.
-4. Make `dayNN/film.py` and `dayNN/audio.py` following `PROMPT.md`, `STYLE.md` and the approved example `day01/`. Reuse `lib/engine.py` (drawing), `lib/art.py` (boy, cat) and copy helpers from `day01` (camera, PUNCH, SHAKE, bolt, burst, whip, icon, time map, all sound functions, groove). New scenes, setting and jokes for each topic; do not copy the day 1 storyline.
+4. Make `dayNN/film.py` and `dayNN/audio.py` following `PROMPT.md`, `STYLE.md` and the approved example `day01/`. Reuse `lib/engine.py` (drawing), `lib/art.py` (boy, cat) and copy helpers from `day01` (camera, PUNCH, SHAKE, bolt, burst, whip, icon, time map, picture helpers; sound comes from `lib/song.py`). New scenes, setting and jokes for each topic; do not copy the day 1 storyline.
 5. Check stills of every scene (`PYTHONPATH=../lib python3 film.py sheet x.png 1 2 3`), fix flaws, then `./render.sh NN`. It must print CHECK OK. Look at one contact sheet of the final file.
 6. Commit and push to `main` (code + `videos/dayNN.mp4`; delete videos of posts already published, never of posts still waiting). Media link: `https://raw.githubusercontent.com/lukaanikit-tech/lukaayar/main/videos/dayNN.mp4`.
 7. Metricool createScheduledPost, blogId 9371840, network youtube only, autoPublish true, 18:00 Asia/Jerusalem on the row's `publish_date`. If that moment has passed, use the next day whose 18:00 has no post, and move the dates of all later `todo` rows so that there is one a day. youtubeData: type short, privacy public, madeForKids false, title from the csv, category EDUCATION. Text: 1-2 sentences plus 3 hashtags.
@@ -23,6 +23,16 @@ Viewers found it too hard to follow. A 10-year-old must get it on the first watc
 - Keep the movement and sound rich, but only ONE main action per shot, held long enough to understand (about 3 s).
 - Title from the csv; the post text in the same simple words.
 - Before rendering, read only the captions in order: they must tell the whole story by themselves.
+
+## Sound and picture "in rhyme" (owner's request)
+The whole video must feel like one song. Model: `day02/audio.py` + `day02/film.py` (the cut after this rule), NOT day 1.
+- Write the sound with `lib/song.py`: `Song.hit` puts every sound on the 120 bpm grid, `Song.note(t,k)` gives a note of the chord playing at that moment. Pitched sounds (pops, squeaks, boings, voices, drips) take their pitch only from `note`. Whooshes and risers use `Song.before`, so they end on the beat.
+- Put the ACTIONS on the same grid in film.py (bites, steps, hammer blows on 0.5 s or 0.25 s), then the sound matches both picture and music. Cuts only on 0.5 s. The camera nods with the beat.
+- Actions act as instruments: chewing or steps replace the drum, drips play a xylophone, five squirts play five notes.
+- One tune runs through the whole film; its lines 2 and 4 end alike. Change chords, tune and instruments a little per topic so videos differ, but keep 120 bpm and the rhyme.
+- Captions rhyme in pairs when simple words allow it (GO/SLOW, GOES/FLOWS, SPIN/THIN/IN). True and clear beats a rhyme.
+- Music stays under the action sounds. No wall of noise: at most 2-3 sounds at once.
+- 5-7 scenes of 3-5 s in total. Skip side facts even if they are fun.
 
 ## Limits
 Metricool's free plan publishes at most 20 posts per calendar month, so topics 25-30 are dated February 1-6. Never put more than 20 posts in one month.
