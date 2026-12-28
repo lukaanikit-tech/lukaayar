@@ -1,15 +1,16 @@
-from dummy import *
-OUT=36
-CUTS=[4.5,9,13.5,18,22.5,27.5,32]
+from tissue import *
+OUT=42.5
+CUTS=[4.5,9,13,17.5,22.5,27,31,35,38.5]
 STEPS=[.5*i for i in range(8)]                     # footsteps
-STACK=[14+.25*i for i in range(9)]                 # platelets land
-POPS=[19.5,20,20.5]                                # plug bursts
-PRESS=[23+.5*i for i in range(9)]                  # hands press
-STITCH=[28+.5*i for i in range(7)]                 # needle pulls
-PUNCH=[(3.75,.25)]+[(a,.1) for a in CUTS]+[(x,.04) for x in STACK]+[(x,.08) for x in POPS]+[(x,.05) for x in STITCH]
-SHAKE=[(3.75,8,.6),(4.5,2,1),(19.5,4,.3),(20,4,.3),(20.5,6,.5)]
+CUTIN=[5,5.5,6,6.5]                                # blade: touch, skin, fat, vessel
+STACK=[14+.25*i for i in range(9)]                 # platelets land (scene time = film + .5)
+PRESS=[23+.5*i for i in range(9)]                  # hands press (film + 5)
+STITCH=[28+.5*i for i in range(7)]                 # needle pulls (film + 5)
+GULP=[28,28.5,29,29.5,30,30.5]                     # guards eat germs
+TAP=[31.25+.5*i for i in range(7)]                 # builders hammer
+PUNCH=[(3.75,.25)]+[(a,.1) for a in CUTS]+[(x,.09) for x in CUTIN]+[(7,.14)]+[(x-.5,.04) for x in STACK]+[(x-5,.05) for x in STITCH]+[(x,.05) for x in GULP+TAP]+[(36.5,.1)]
+SHAKE=[(3.75,8,.6),(5.5,3,.3),(6,3,.3),(6.5,6,.5),(7,4,.8),(9,2.5,3.5)]
 def pulse(t,r=.5): return math.exp(-(t%r)*8)
-def rbc(c,x,y,r,a): c.ell(x,y,r,r*.62,'f04a48',rot=a); c.fell(x,y,r*.42,r*.24,'a82840',rot=a)
 def plate(c,t,i,face_='ok',run_=0,arms=0):
     """platelet helper: sticky cream blob with a blue hard hat"""
     b=math.sin(t*12+i)*run_
@@ -77,27 +78,6 @@ def sc_walk(c,t):
 def vig(c,a=.55): 
     d=np.hypot((XX-135)/175,(YY-235)/300); m=(d-.72)*1.9>BT; c.im[m]=(c.im[m]*(1-a)).astype(np.uint8)
 WOUND=(12,45)
-# ---------- pain races to the brain
-def sc_nerve(c,t):
-    u=t-4.5; c.vgrad(['0c1034','141a50','1c2a70','141a50'])
-    for k in range(9): c.flat([(k*34-4+math.sin(t+k)*2,0),(k*34-4,480)],'20307c',w=1)
-    for k in range(15): y=(k*34+t*30)%500; c.flat([(0,y),(270,y)],'20307c',w=1)
-    follow=ease((u-1.6)/1.2); z=lerp(2.2,3.7,follow); Y=lerp(140,250,follow)
-    c.push(135,Y,z,math.sin(t*2)*.02); c.push(0,lerp(0,18,follow)); dummy(c,t,(.35+.1*math.sin(t*6.28),.2),(.35,.2),x=1,beat=pulse(t))
-    wx,wy=WOUND; R=6+2.5*pulse(t); c.glow(wx,wy,24,'ff5a50',.8); 
-    for k in range(2): q=(u*2+k*.5)%1; c.flat(ellp(wx,wy,5+q*18,5+q*18),'ff8a70',w=1.6*(1-q)+.3,closed=True)
-    c.fell(wx,wy,R*.5,R*.5,'ffe8c0')
-    path=[(wx,wy),(6,42),(0,38),(0,8),(0,-6),(0,-30)]; sp=spline(path,8,False); c.flat(sp,'6a86e8',w=1.6)
-    for k in range(5):
-        q=(u*.9+k/5)%1; i=int(q*(len(sp)-1)); x,y=sp[i]; c.glow(x,y,8,'ffe060',.9); c.fell(x,y,2,2,'fffbe0')
-        if i+4<len(sp): bolt(c,(x,y),sp[i+4],t,k,1)
-    if u>1.9:
-        for k in range(3): q=((u-1.9)*2+k/3)%1; c.flat(ellp(0,-32,14+q*22,11+q*18),'ff6a60',w=1.8*(1-q)+.2,closed=True)
-        c.glow(0,-32,20,'ff5050',.65*pulse(t,.25)+.15)
-        c.push(0,-55); c.shape(rrect(-6,-2,12,5,1),'5a5678',r=2); c.shape(spline([(-5,-2),(-4,-9),(0,-11),(4,-9),(5,-2)]),'ff4a50',r=4,bias=pulse(t,.25)); a=t*12.566
-        for s in(0,math.pi): c.flat([(0,-6),(math.cos(a+s-.35)*30,-6+math.sin(a+s-.35)*10),(math.cos(a+s+.35)*30,-6+math.sin(a+s+.35)*10)],'ffd080',a=.35)
-        c.pop()
-    c.pop(); c.pop(); vig(c,.6); pair(c,t,4.6,8.9,'PAIN RACES FAST','TO YOUR BRAIN AT LAST',4.75,6.75,y=366,col='ff9a90')
 # ---------- vessel, side view, hole in the upper wall
 def tube(c,t,gap,sq,hole=(105,165),speed=70,leak=1,dirx=1):
     """sq 0..1 squeeze; gap 0..1 how open the hole is"""
@@ -118,17 +98,6 @@ def tube(c,t,gap,sq,hole=(105,165),speed=70,leak=1,dirx=1):
         for k in range(n): x=a+(k+.5)*(b-a)/n; c.ell(x,y+off*.5+wv(x if up else x+50),5,4+sq*2,'b84a6a',out=False)
         for k in range(n+1): x=a+k*(b-a)/max(n,1); c.flat([(x,y+wv(x)),(x,y+off+wv(x))],'c05a78',w=1.2)
     wall(-20,L,top,1); wall(Rr,292,top,1); wall(-20,292,bot,0); return top,wv,L,Rr
-def sc_squeeze(c,t):
-    u=t-9; sq=ease((u-.5)/.5)*.55+ease((u-1.5)/.5)*.45; z=lerp(1.25,1.0,ease(u/1.2)); c.push(135,240,z); c.push(-135,-240)
-    top,wv,L,Rr=tube(c,t,lerp(1,.55,sq),sq,(84,186),lerp(120,55,sq),1)
-    if u<2.4:
-        for s,y in((-1,top-44),(1,lerp(400,352,sq)+48)): # arrows push on the beat
-            for x in(38,232):
-                k=pulse(t)*9; yy=y+s*(10-k); c.shape([(x-5,yy+s*26),(x+5,yy+s*26),(x+5,yy+s*8),(x+12,yy+s*8),(x,yy-s*4),(x-12,yy+s*8),(x-5,yy+s*8)],'ffe070',r=4)
-    if u>1.75: # helpers run in along the stream
-        for i in range(6):
-            q=ease((u-1.75-i*.2)/1.6); x=lerp(-40,48+i*30,q); y=lerp(300,top+44+10*(i%2),q)-abs(math.sin(t*6.283+i))*7; c.push(x,y,1.45,math.sin(t*6+i)*.12); plate(c,t,i,'ok',1,1); c.pop()
-    c.pop(); c.pop(); vig(c,.55); pair(c,t,9.1,13.4,'PIPES SQUEEZE TIGHT','CELLS JOIN THE FIGHT',9.25,11.25,col='a0e8ff')
 SPOT=[(0,0),(1,0),(2,0),(3,0),(.5,-1),(1.5,-1),(2.5,-1),(1,-2),(2,-2)]
 def sc_stack(c,t,):
     u=t-13.5; c.push(135,250,1.32+.05*math.sin(u)); c.push(-135,-226); top,wv,L,Rr=tube(c,t,.78,1,(78,192),45,.9*(1-ease((u-1.2)/1.2)))
@@ -145,22 +114,6 @@ def sc_stack(c,t,):
         P=np.array(P); n=max(2,int(len(P)*k)); c.flat(P[:n],'8a6a40',w=4.4); c.flat(P[:n],'fff0b0',w=2.2); x,y=P[n-1]
         if k<1: c.glow(x,y,15,'fff0a0',.9); c.fell(x,y,3,3,'ffffff')
     c.pop(); c.pop(); vig(c,.55); pair(c,t,13.6,17.9,'STICKY CELLS STACK','A NET PLUGS THE CRACK',13.75,15.75,col='ffe890')
-# ---------- but a deep cut is too big
-def sc_deep(c,t):
-    u=t-18; pop_=sum(t>=x for x in POPS); g=[.55,.75,1,1.35][pop_]; kick_=max([math.exp(-(t-x)*6) for x in POPS if t>=x] or [0])
-    c.push(135,240,1.0+.10*kick_,math.sin(t*9)*.012); c.push(-135,-240); m=135; top,wv,L,Rr=tube(c,t,g,.15,(135-52,135+52),190,1.2+pop_*.3)
-    for i in range(9):
-        out_=i%3<pop_; e=(t-POPS[i%3]) if out_ else 0; bx,by=99+(i%4)*24,top+10-(i//4)*20+pulse(t)*-4
-        if not out_: c.push(bx,by,1.3,math.sin(t*20+i)*.12); plate(c,t,i,'scared',0,1); c.pop()
-        else:
-            a=-2.4+i*.28; x,y=bx+math.cos(a)*e*150,by-e*150+e*e*150
-            if y<520: c.push(x,y,1.3,e*(6+i)*(-1)**i); plate(c,t,i,'scared',0,1); c.pop()
-    for x in POPS: burst(c,135,top,(t-x)/.5,18,100,('ff8a80','ffe0c0','ffd860'),4)
-    c.pop(); c.pop()
-    # heart works harder, blood gauge falls
-    b=pulse(t,.25); c.shape(rrect(18,318,234,62,8),'3a2458',r=6); c.push(48,349,1.5+.35*b); c.shape(spline([(0,11),(-12,-1),(-8,-11),(0,-6),(8,-11),(12,-1)]),'f03a50',r=7); c.pop()
-    c.frect(76,338,164,22,'160e2c'); lv=lerp(1,.42,ease((t-19.5)/2.6)); k=int(158*lv); c.frect(79,341,k,16,'e83a4a' if lv>.6 or int(t*8)%2 else 'ff9a60'); c.frect(79,341,k,4,'ff8a80'); [c.frect(79+i*26,341,2,16,'160e2c') for i in range(1,6)]
-    vig(c,.55); pair(c,t,18.1,22.4,'BUT A DEEP CUT',"WON'T STAY SHUT",18.25,20.25,col='ff8a80')
 # ---------- help
 def sc_help(c,t):
     u=t-22.5; arr=ease((t-25.2)/1.3); alley(c,t,10,red=1 if t>25 else 0)
@@ -218,14 +171,99 @@ def sc_home(c,t):
     for i in range(5): c.push(38+i*48,352-abs(math.sin(t*math.pi*2-i*.8))*20,1.5); plate(c,t,i,'happy',0,1); c.pop()
     c.push(232,296-abs(math.sin(t*math.pi))*3,1.4); catback(c,t,-1 if u>1 else 0); c.pop()
     for i in range(26): q=(u*.5+nz(i,7))%1; c.push(nz(i,6)*270,q*500-20,1,t*5+i); c.frect(-2.5,-1.5,5,3,('ff6a90','ffe060','60d8ff','90ff90')[i%4]); c.pop()
-    if u>3.45: # lights go out: back in the alley
-        n=C(); camera(n,t-OUT,PUNCH,SHAKE); sc_walk(n,max(t-OUT,-.6)+1e-3); m=BT<(u-3.45)/.5; c.im[m]=n.im[m]; return
-    vig(c,.4); pair(c,t,32.1,35.4,'GET WELL SOON','UNDER THE MOON',32.25,33.75,col='ff7aa0')
-SC=[sc_walk,sc_nerve,sc_squeeze,sc_stack,sc_deep,sc_help,sc_sew,sc_home]
+    if u>3.5: # lights go out: back in the alley
+        n=C(); camera(n,0,PUNCH,SHAKE); sc_walk(n,1e-3); m=BT<(u-3.5)/.45; c.im[m]=n.im[m]; return
+    vig(c,.4); pair(c,t,32.1,35.4,'ONE LITTLE SCAR','HOW STRONG YOU ARE!',32.25,33.75,col='ff7aa0')
+# ---------- extreme close-up: the blade goes in, layer by layer
+def label(c,x,y,s_,t0,t): text(c,s_,x,y,'fff4d0',t=t-t0)
+def sc_blade(c,t):
+    u=t-4.5; stop=[100,140,176,238,312]; k=sum(t>=x for x in CUTIN); e=ease((t-CUTIN[k-1])/.16) if k else 1
+    tip=lerp(stop[k-1],stop[k],e) if k else lerp(-30,96,ease(u/.45)); pull=ease((t-7)/.45); tp=lerp(tip,-140,pull)
+    dent=(22*e if k==1 else (22*(1-e)+3 if k==2 else 3)); depth=tip if k>=2 else 0; g=15
+    fill=ease((t-7.1)/1.0); over=ease((t-7.9)/1.0)
+    fy=[118,122,160,215,262][k] if t<7 else lerp(262,168,ease((t-7.3)/1.1)); py=[118,118,122,160,215][k]; fy=fy if t>=7 else (lerp(py,fy,ease((t-CUTIN[k-1])/.35)) if k else 112)
+    z=2.05 if t<7 else lerp(2.05,1.5,ease((t-7.3)/1.2)); c.push(135,255,z,.05*math.sin(t*1.3)); c.push(-CX,-fy)
+    tissue(c,t,dent,glow=1 if k>=2 else 0)
+    if k>=2:
+        wound(c,t,depth,g+1,dent,fill if t>=7 else 0,1.2,over)
+        if t>=6.5:
+            for i in range(10): q=((t-6.5)*1.1+i/10)%1; x=CX+(nz(i,4)-.5)*20; rbc(c,x,lerp(VES,VES-26-40*fill,q),7*(1-q*.3),t*3+i)
+    if tp>-130: blade(c,tp,g,t)
+    if k>=2 and t<7.4: # skin edges fold up around the steel
+        for s_ in(-1,1): c.shape(spline([(CX+s_*(g+1),surf(CX)-2),(CX+s_*(g+5),surf(CX)-5),(CX+s_*(g+15),surf(CX)),(CX+s_*(g+8),surf(CX)+5)]),'ffc8a0',r=4)
+    for i,x in enumerate(CUTIN): 
+        if t>=x: burst(c,CX,stop[i+1]-3,(t-x)/.35,10,34,('ffffff','ffe0c0','ff8a80') if i else ('ffffff',))
+    if 7.05<t<7.9: drops(c,CX,SKIN0-4,(t-7.05)/.85,8,70,4)
+    c.pop(); c.pop(); vig(c,.5); pair(c,t,4.6,8.9,'IN GOES THE BLADE','A TUNNEL IS MADE',4.75,6.75,col='ff9a90')
+# ---------- blood pours past the lens
+def sc_blood(c,t):
+    u=t-9; c.vgrad(['5a0c22','8a1430','b01c38','8a1430']); 
+    for k in range(9): # torn vessel mouth, rings receding
+        q=((k/9+t*.22)%1); r=20+q*q*330; P=[(135+math.cos(a)*r*(1+.05*math.sin(a*7+k)),225+math.sin(a)*r*1.25*(1+.05*math.sin(a*6-k))) for a in np.linspace(0,6.283,40,endpoint=False)]; c.flat(P,('a81c3a','c83048','e05a68')[k%3],w=3+q*12,closed=True)
+    c.glow(135,225,70,'ff9a80',.6*(.6+.4*pulse(t)))
+    L=[]
+    for i in range(46):
+        q=(nz(i,1)+t*(.55+.25*nz(i,2)))%1; a=nz(i,3)*6.283+t*.25; r=q**2.2*250; L.append((q,135+math.cos(a)*r,225+math.sin(a)*r*1.35,3+q**2*52,a+t*(1+nz(i,4))))
+    for q,x,y,s_,a in sorted(L): rbc(c,x,y,s_,a,math.sin(t*3+a))
+    for i in range(3): # a few helpers are swept along
+        q=(.3*i+t*.4)%1; a=2.1*i+.6; r=q**2*210; c.push(135+math.cos(a)*r,225+math.sin(a)*r*1.3,.4+q*q*3.2,t*4+i); plate(c,t,i,'scared',0,1); c.pop()
+    for i in range(7): # drops slide down the lens
+        x=nz(i,20)*270; y=((nz(i,21)+u*.28*(1+nz(i,22)))%1.2)*480-20; r=6+8*nz(i,23); c.flat([(x,y-60*nz(i,24)-20),(x,y)],'d8243c',w=r*.8,a=.6); c.ell(x,y,r,r*1.2,'e02c44'); c.fell(x-r*.35,y-r*.4,r*.25,r*.35,'ffc0c0')
+    vig(c,.6); pair(c,t,9.1,12.9,'RED CELLS POUR OUT','ALARM BELLS SHOUT',9.25,11.25,col='ffd860')
+    if t>11.2: # alarm light sweeps
+        k=int(t*4)%2; c.push(135,330,1.7+.2*pulse(t,.25)); c.shape(rrect(-11,4,22,8,2),'5a5678',r=3); c.shape(spline([(-9,4),(-8,-9),(0,-13),(8,-9),(9,4)]),'ffb030' if k else 'ff5a40',r=7); c.glow(0,-3,50,'ffc040',.8 if k else .35); c.pop()
+# ---------- healing, same close-up as time goes by
+DEP=312
+def stamp(c,s_,t0,t):
+    """calendar card, fixed to the screen"""
+    if t>=t0:
+        M=c.M; c.M=[np.eye(3)]; w_=len(s_)*12+18; c.push(135,352,lerp(1.5,1,ease((t-t0)/.2))); c.shape(rrect(-w_/2,-17,w_,36,4),'fff4dc',r=4); c.frect(-w_/2+1,-16,w_-2,9,'e85a68'); [c.fell(x,-12,1.8,1.8,'fff4dc') for x in(-w_/4,w_/4)]; c.M=M; text(c,s_,135,349,'5a2a58',t=9,out='fff4dc')
+def closeup(c,t,z,fy): c.push(135,255,z,.03*math.sin(t*1.1)); c.push(-CX,-fy); tissue(c,t)
+def clot(c,t,g,lvl,scab=1):
+    old=c.clip; m=c.mask_of(channel(DEP,g+1)); c.clip=m; c.frect(CX-60,0,120,lvl,'7a1a30'); 
+    for i in range(34): x,y=CX+(nz(i,11)-.5)*36,SKIN0+nz(i,12)*190; (rbc(c,x,y,7,i) if y<lvl else 0)
+    for k in range(16): y=112+k*14; (c.flat([(CX-30,y),(CX+30,y+16)],'f0d8a0',w=1.8),c.flat([(CX-30,y+16),(CX+30,y)],'c8a060',w=1.5)) if y<lvl-8 else 0
+    c.clip=old
+    if scab: c.shape(spline([(CX-g-17,SKIN0+3),(CX-g-6,SKIN0-9),(CX-4,SKIN0-13),(CX+g+5,SKIN0-9),(CX+g+18,SKIN0+2),(CX,SKIN0+8)]),'8a3428',r=8); [c.flat([(CX-16+i*11,SKIN0-9),(CX-13+i*11,SKIN0-3)],'5a1c1c',w=1.6) for i in range(4)]
+def sc_clean(c,t):
+    u=t-27; closeup(c,t,lerp(1.5,1.95,ease(u/3.5)),lerp(200,186,ease(u/3.5))); P=channel(DEP,16); c.flat(P,'4a0c26'); clot(c,t,16,DEP); c.flat(P[:22],'a82848',w=3); c.flat(P[22:],'a82848',w=3)
+    for i,x in enumerate(GULP): # each germ is eaten on the beat
+        s_=(-1)**i; gx,gy=CX+s_*(26+9*(i%3)),150+i*21; q=ease((t-x+.5)/.5); wx,wy=lerp(gx+s_*105,gx,q),lerp(gy+26,gy,q)
+        if t<x: c.push(gx+math.sin(t*9+i)*2,gy+math.cos(t*8+i)*2,1.05); germ(c,t,i); c.pop()
+        if t>x-.5: 
+            d=max(t-x-.15,0); c.push(wx+s_*d*20,wy-d*6,1.15+.35*math.exp(-abs(t-x)*9)); white(c,t,i,1 if t<x else math.exp(-(t-x)*6)); c.pop()
+        burst(c,gx,gy,(t-x)/.4,9,30,('b8ff60','ffffff','80e0ff'))
+    c.pop(); c.pop(); vig(c,.5); stamp(c,'DAY 1',27.3,t); pair(c,t,27.1,30.9,'GUARDS CLEAN THE SPACE','GERMS LOSE THE RACE',27.25,29.25,col='b8ff80')
+def sc_build(c,t):
+    u=t-31; n=sum(t>=x for x in TAP); e=ease((t-TAP[n-1])/.18) if n else 0; lev=lambda k: DEP-k*24; level=lerp(lev(max(n-1,0)),lev(n),e); g=lerp(16,10,ease(u/4))
+    closeup(c,t,1.9,lerp(250,196,ease(u/3.6))); P=channel(DEP,g); c.flat(P,'4a0c26'); clot(c,t,g,level); newflesh(c,t,DEP,g,level)
+    # new little vessels grow in from the sides
+    for i in range(6):
+        q=ease((t-31.6-i*.45)/.7); y=290-i*25; s_=(-1)**i
+        if q>0 and y>level-6: V=spline([(CX+s_*66,y+12),(CX+s_*40,y-4),(CX+s_*16,y+5),(CX-s_*4,y-2)],6,False); V=V[:max(2,int(len(V)*q))]; c.flat(V,'8a1430',w=5.4); c.flat(V,'f0505a',w=3); x,yy=V[-1]; c.glow(x,yy,9,'ff9a90',.7*(q<1))
+    ph=(t-31.25)%.5; h=1-ease(ph/.3) if ph<.3 else ease((ph-.3)/.2)
+    for s_ in(-1,1): c.push(CX+s_*27,level-13,1.25*(1),0); c.M[-1]=c.M[-1]@np.diag([-s_,1,1]); builder(c,t,h if n<7 or ph<.3 else 0); c.pop()
+    for x in TAP: burst(c,CX,level,(t-x)/.35,8,28,('ffe060','ffffff','ffb0c0'))
+    c.pop(); c.pop(); vig(c,.5); stamp(c,'DAY 5' if t<33 else 'DAY 14',31.3 if t<33 else 33,t); pair(c,t,31.1,34.9,'BUILDERS FILL THE GAP','LAYERS GO TAP TAP TAP',31.25,33.25,col='ffc0d8')
+def sc_skin(c,t):
+    u=t-35; q=ease((u-.2)/1.3); closeup(c,t,lerp(2.2,1.7,ease((u-1.4)/1.5)),lerp(140,165,ease((u-1.4)/1.5))); g=9; P=channel(DEP,g); newflesh(c,t,DEP,g,SKIN0+18,('f2a4a8','ffd6cc')); fade_=ease((u-1.5)/1.5)
+    c.fell(CX,SKIN0+12,lerp(24,0,q)+.1,10,'c04a60')
+    for s_ in(-1,1): # two sheets of new skin slide to the middle
+        x1=lerp(CX+s_*30,CX,q); c.shape(np.array([(CX+s_*46,SKIN0+1),(x1,SKIN0+2+2*q),(x1,SKIN0+19),(CX+s_*46,SKIN0+21)]),'ffd8bc',r=6)
+        for i in range(4): x=CX+s_*(40-i*9)-s_*16*q; (c.fell(x,SKIN0+11,3.6,2.4,'f0a890'),c.fell(x-1,SKIN0+10,.9,1.2,'5a2838'),c.fell(x+1.6,SKIN0+10,.9,1.2,'5a2838'))
+    if u>1.45: burst(c,CX,SKIN0+6,(u-1.5)/.6,16,70,('ffffff','ffe060','ffb0c0'),3); c.flat([(CX-1,SKIN0+3),(CX+1,SKIN0+18)],'fff0e8',w=3)
+    f=max(u-1.5,0) # the scab lets go on the beat
+    c.push(CX+f*46,SKIN0-3-math.sin(min(f*2.2,3.14))*40+f*f*20-q*3,1,f*3.4); c.shape(spline([(-31,4),(-20,-8),(-3,-11),(20,-8),(31,3),(0,9)]),'8a3428',r=8); [c.flat([(-15+i*10,-7),(-12+i*10,-1)],'5a1c1c',w=1.6) for i in range(4)]; c.pop()
+    if u>1.6:
+        for i in range(8): k=(t*.9+i/8)%1; a=i*2.4; x,y=CX+math.cos(a)*(20+k*60),SKIN0-8-k*60; w_=2.6*math.sin(k*3.14); c.flat([(x-w_*1.6,y),(x+w_*1.6,y)],'fffbe0',w=1.6); c.flat([(x,y-w_*1.6),(x,y+w_*1.6)],'fffbe0',w=1.6)
+    c.pop(); c.pop(); vig(c,.45); stamp(c,'WEEK 3' if u<1.75 else 'MONTH 3',35.3 if u<1.75 else 36.75,t); pair(c,t,35.1,38.4,'NEW SKIN SLIDES IN','STILL A LITTLE THIN',35.25,36.75,col='ffe0c0')
+SC=[(sc_walk,0),(sc_blade,0),(sc_blood,0),(sc_stack,.5),(sc_help,5),(sc_sew,5),(sc_clean,0),(sc_build,0),(sc_skin,0),(sc_home,-6.5)]   # (scene, time shift)
 def frame(t):
-    c=C(); camera(c,t,PUNCH,SHAKE); SC[sum(t>=x for x in CUTS)](c,t)
-    if 3.75<=t<3.87: c.im[BT<1-(t-3.75)/.12]=(255,250,230)
-    for a,sg in((9,1),(13.5,-1),(22.5,1),(27.5,-1),(32,1)):
+    c=C(); camera(c,t,PUNCH,SHAKE); f,d_=SC[sum(t>=x for x in CUTS)]; f(c,t+d_)
+    for a,d in((3.75,.12),(5.5,.07),(7,.12)):
+        if a<=t<a+d: c.im[BT<1-(t-a)/d]=(255,250,230)
+    if 8.8<t<9.15: c.im[BT<1-abs(t-9)/.17]=(216,36,60)
+    for a,sg in((13,-1),(17.5,1),(22.5,-1),(27,1),(38.5,-1)):
         if a-.17<t<a+.2: c.im=whip(c.im,1-(a-t)/.17 if t<a else 1-(t-a)/.2,sg)
     return c.im
 if __name__=='__main__': run(frame)
