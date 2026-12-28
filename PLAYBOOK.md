@@ -5,7 +5,7 @@ Owner's request: one pixel-art explainer a day, published 18:00 Asia/Jerusalem, 
 1. `git pull`. Read `schedule.csv`. If every row is `scheduled`, stop: the series is finished.
 2. Keep a buffer: every row dated up to 3 days from today should be `scheduled`. Take the FIRST `todo` row if its date is within that window (or already past) and make that ONE video in this run. If the window is full, stop right away. Check Metricool getScheduledPosts (blogId 9371840) first and never post a title twice: if it is already there, only fix the csv.
 3. Look up the facts (2-4 searches; NIH, universities, manufacturers, museums). No invented facts. Injuries stay clean and non-graphic.
-4. Make `dayNN/film.py` and `dayNN/audio.py` following `PROMPT.md`, `STYLE.md` and the approved example `day01/`. Reuse `lib/engine.py` (drawing), `lib/art.py` (boy, cat) and copy helpers from `day01` (camera, PUNCH, SHAKE, bolt, burst, whip, icon, time map, picture helpers; sound comes from `lib/song.py`). New scenes, setting and jokes for each topic; do not copy the day 1 storyline.
+4. Make `dayNN/film.py` and `dayNN/audio.py`. THE MODEL IS `day06/`: the owner approved it on Dec 29 ("exactly like this") for all remaining videos. Same quality, hero, close-up cutaway, blood level, long healing part, rhyming caption pairs, sound locked to the beat. Reuse `lib/kit.py`, `lib/dummy.py`, `lib/tissue.py`, `lib/song.py`, `lib/art.py` (cat). About 36-45 s, 8-10 scenes. Where older rules here, in `PROMPT.md` or `STYLE.md` differ from day06, day06 wins; the injury and limits sections always hold. New place, new object, own poem, own tune and own jokes for each topic: do not just swap the object in the alley film.
 5. Check stills of every scene (`PYTHONPATH=../lib python3 film.py sheet x.png 1 2 3`), fix flaws, then `./render.sh NN`. It must print CHECK OK. Look at one contact sheet of the final file.
 6. Commit and push to `main` (code + `videos/dayNN.mp4`; delete videos of posts already published, never of posts still waiting). Media link: `https://raw.githubusercontent.com/lukaanikit-tech/lukaayar/main/videos/dayNN.mp4`.
 7. Metricool createScheduledPost, blogId 9371840, network youtube only, autoPublish true, 18:00 Asia/Jerusalem on the row's `publish_date`. If that moment has passed, use the next day whose 18:00 has no post, and move the dates of all later `todo` rows so that there is one a day. youtubeData: type short, privacy public, madeForKids false, title from the csv, category EDUCATION. Text: 1-2 sentences plus 3 hashtags.
@@ -48,9 +48,6 @@ The story is how the body protects and repairs itself. The injury is only the st
 - Scenes: alarm (nerve signal) / plug (platelets) / guards (white cells) / repair, or what truly happens for this injury. Venom, burns, lightning and blood loss have their own true story.
 - One short caption near the end gives the right first-aid step from an official source (Red Cross, NHS, CDC, Mayo Clinic, MedlinePlus): for example leave a stuck object in, press on the bleeding, call emergency. Correct beats rhyme here. Never imply that a serious injury heals without a doctor.
 - Post text: one simple sentence, the same first-aid step, 3 hashtags without blood or gore words.
-
-## Row 6 is on hold
-`day06/` and `videos/day06.mp4` are a finished test film the owner has not approved for publishing yet. Skip row 6 and take the next `todo` row; do not remake, publish or delete it until this section is gone.
 
 ## Limits
 Metricool's free plan publishes at most 20 posts per calendar month, so topics 25-30 are dated February 1-6. Never put more than 20 posts in one month.
