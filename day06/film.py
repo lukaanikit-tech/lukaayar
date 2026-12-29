@@ -11,18 +11,6 @@ TAP=[31.25+.5*i for i in range(7)]                 # builders hammer
 PUNCH=[(3.75,.25)]+[(a,.1) for a in CUTS]+[(x,.09) for x in CUTIN]+[(7,.14)]+[(x-.5,.04) for x in STACK]+[(x-5,.05) for x in STITCH]+[(x,.05) for x in GULP+TAP]+[(36.5,.1)]
 SHAKE=[(3.75,8,.6),(5.5,3,.3),(6,3,.3),(6.5,6,.5),(7,4,.8),(9,2.5,3.5)]
 def pulse(t,r=.5): return math.exp(-(t%r)*8)
-def plate(c,t,i,face_='ok',run_=0,arms=0):
-    """platelet helper: sticky cream blob with a blue hard hat"""
-    b=math.sin(t*12+i)*run_
-    for s in(-1,1): c.shape([(s*4,8),(s*4+b*s*4,14)],'d88a50',r=2,w=3.6)
-    if arms: [c.shape([(s*10,0),(s*17,-9-arms*4*math.sin(t*12.566))],'ffd9a0',r=2,w=3.4) for s in(-1,1)]
-    c.shape(spline([(-11,-2),(-6,-10),(5,-10),(11,-3),(9,7),(0,10),(-9,7)]),'ffd9a0',r=8)
-    for s in(-1,1):
-        if face_=='happy': c.flat(spline([(s*4-2.5,0),(s*4,-3),(s*4+2.5,0)],3,False),'3a2030',w=1.6)
-        else: c.fell(s*4,-1,2.7,3.3,'fffaf0'); c.fell(s*4,-.5+(face_=='scared')*-1,1.3,1.6,'2a1838')
-    if face_=='scared': c.fell(0,5,2.2,1.9,'5a1a30')
-    else: c.flat(spline([(-3,4),(0,6),(3,4)],3,False),'8a3a40',w=1.4)
-    c.shape(spline([(-10,-6),(-7,-14),(0,-16),(7,-14),(10,-6)]),'50a8f0',r=6); c.shape([(-12,-6),(12,-6)],'50a8f0',r=1.5,w=3)
 def catback(c,t,al=1):
     import art; art.cat(c,t,'up',al)
 # ---------- the alley
@@ -75,8 +63,6 @@ def sc_walk(c,t):
         q=(t-3.75)/.75; R=lerp(150,34,ease(q*2)); P=[(165+math.cos(i*.3927)*R*(1 if i%2 else .55),262+math.sin(i*.3927)*R*(1 if i%2 else .55)) for i in range(16)]
         c.flat(P,'fff6d0'); P2=[(165+(x-165)*.72,262+(yy-262)*.72) for x,yy in P]; c.flat(P2,'ff6a58'); burst(c,165,262,q,16,120,z=4); drops(c,165,250,(t-3.85)/.8,9,95,4)
     vig(c,.62); pair(c,t,.25,4.4,'DARK STREET AT NIGHT',"SOMETHING'S NOT RIGHT",.25,2.25)
-def vig(c,a=.55): 
-    d=np.hypot((XX-135)/175,(YY-235)/300); m=(d-.72)*1.9>BT; c.im[m]=(c.im[m]*(1-a)).astype(np.uint8)
 WOUND=(12,45)
 # ---------- vessel, side view, hole in the upper wall
 def tube(c,t,gap,sq,hole=(105,165),speed=70,leak=1,dirx=1):
@@ -214,10 +200,6 @@ def sc_blood(c,t):
         k=int(t*4)%2; c.push(135,330,1.7+.2*pulse(t,.25)); c.shape(rrect(-11,4,22,8,2),'5a5678',r=3); c.shape(spline([(-9,4),(-8,-9),(0,-13),(8,-9),(9,4)]),'ffb030' if k else 'ff5a40',r=7); c.glow(0,-3,50,'ffc040',.8 if k else .35); c.pop()
 # ---------- healing, same close-up as time goes by
 DEP=312
-def stamp(c,s_,t0,t):
-    """calendar card, fixed to the screen"""
-    if t>=t0:
-        M=c.M; c.M=[np.eye(3)]; w_=len(s_)*12+18; c.push(135,352,lerp(1.5,1,ease((t-t0)/.2))); c.shape(rrect(-w_/2,-17,w_,36,4),'fff4dc',r=4); c.frect(-w_/2+1,-16,w_-2,9,'e85a68'); [c.fell(x,-12,1.8,1.8,'fff4dc') for x in(-w_/4,w_/4)]; c.M=M; text(c,s_,135,349,'5a2a58',t=9,out='fff4dc')
 def closeup(c,t,z,fy): c.push(135,255,z,.03*math.sin(t*1.1)); c.push(-CX,-fy); tissue(c,t)
 def clot(c,t,g,lvl,scab=1):
     old=c.clip; m=c.mask_of(channel(DEP,g+1)); c.clip=m; c.frect(CX-60,0,120,lvl,'7a1a30'); 

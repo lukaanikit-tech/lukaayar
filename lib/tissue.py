@@ -77,3 +77,21 @@ def newflesh(c,t,depth,g,level,cols=('f0a0a8','ffd0c8')):
     c.frect(CX-60,level,120,600,cols[0])
     for k in range(int((depth-level)/9)+2): y=depth-k*9; c.flat([(CX-40,y),(CX+40,y-16)],cols[1],w=2); c.flat([(CX-40,y-16),(CX+40,y)],'d87888',w=1.6)
     c.flat([(CX-50,level),(CX+50,level)],'fff0e0',w=3); c.clip=old
+def plate(c,t,i,face_='ok',run_=0,arms=0):
+    """platelet helper: sticky cream blob with a blue hard hat"""
+    b=math.sin(t*12+i)*run_
+    for s in(-1,1): c.shape([(s*4,8),(s*4+b*s*4,14)],'d88a50',r=2,w=3.6)
+    if arms: [c.shape([(s*10,0),(s*17,-9-arms*4*math.sin(t*12.566))],'ffd9a0',r=2,w=3.4) for s in(-1,1)]
+    c.shape(spline([(-11,-2),(-6,-10),(5,-10),(11,-3),(9,7),(0,10),(-9,7)]),'ffd9a0',r=8)
+    for s in(-1,1):
+        if face_=='happy': c.flat(spline([(s*4-2.5,0),(s*4,-3),(s*4+2.5,0)],3,False),'3a2030',w=1.6)
+        else: c.fell(s*4,-1,2.7,3.3,'fffaf0'); c.fell(s*4,-.5+(face_=='scared')*-1,1.3,1.6,'2a1838')
+    if face_=='scared': c.fell(0,5,2.2,1.9,'5a1a30')
+    else: c.flat(spline([(-3,4),(0,6),(3,4)],3,False),'8a3a40',w=1.4)
+    c.shape(spline([(-10,-6),(-7,-14),(0,-16),(7,-14),(10,-6)]),'50a8f0',r=6); c.shape([(-12,-6),(12,-6)],'50a8f0',r=1.5,w=3)
+def vig(c,a=.55): 
+    d=np.hypot((XX-135)/175,(YY-235)/300); m=(d-.72)*1.9>BT; c.im[m]=(c.im[m]*(1-a)).astype(np.uint8)
+def stamp(c,s_,t0,t):
+    """calendar card, fixed to the screen"""
+    if t>=t0:
+        M=c.M; c.M=[np.eye(3)]; w_=len(s_)*12+18; c.push(135,352,lerp(1.5,1,ease((t-t0)/.2))); c.shape(rrect(-w_/2,-17,w_,36,4),'fff4dc',r=4); c.frect(-w_/2+1,-16,w_-2,9,'e85a68'); [c.fell(x,-12,1.8,1.8,'fff4dc') for x in(-w_/4,w_/4)]; c.M=M; text(c,s_,135,349,'5a2a58',t=9,out='fff4dc')
