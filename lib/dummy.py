@@ -18,6 +18,10 @@ def limb2(c,root,a1,a2,l1,l2,w,x,foot=0,side=1):
     if not x:
         for p in(root,k): c.ell(*p,w*.42,w*.42,JOINT); c.fell(p[0]-1,p[1]-1,1.4,1.4,'a8a4c8')
     return e
+def reach(p,side,l1=25,l2=24):
+    """arm angles that put the hand of dummy() at p (dummy units); elbow points outward"""
+    dx,dy=side*(p[0]-side*20),p[1]-12; L=min(max(math.hypot(dx,dy),3),l1+l2-.2); b=math.atan2(dx,dy); a1=b+math.acos(max(-1,min(1,(l1*l1+L*L-l2*l2)/(2*l1*L))))
+    return a1,math.atan2(math.sin(b)*L-math.sin(a1)*l1,math.cos(b)*L-math.cos(a1)*l1)
 def face(c,eye=1,mouth='rest',look=(0,0),brow=0,x=0):
     c.shape(spline([(-15,-6),(-12,-20),(0,-25),(12,-20),(15,-6),(13,8),(6,16),(-6,16),(-13,8)]),GLASS if x else SHELL,r=11)
     if x:
